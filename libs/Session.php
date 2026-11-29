@@ -2,32 +2,30 @@
 
 class Session
 {
-	
-	public static function init() {
-		@session_start();
-	}
-	
-	public static function set(string $key, string  $value) {
-		$_SESSION[$key] = $value;
-	}
-	
-	public static function get(string $key) {
-		if (isset($_SESSION[$key]))
-		return $_SESSION[$key];
-	}
-	
-	public static function reset(string $key, string $value) {
-		// unset first
-		unset($_SESSION[$key]);
-		// then set
-		$_SESSION[$key] = $value;
-	}
-	
-	public static function destroy() {
-		unset($_SESSION);
-		session_destroy();
-		self::init();
-	}
-	
-	
+    public static function initialize() {
+        if (session_status() === PHP_SESSION_NONE) {
+            session_start();
+        }
+    }
+
+    public static function set(string $key, string $value) {
+        self::initialize();
+        $_SESSION[$key] = $value;
+    }
+
+    public static function get(string $key) {
+        self::initialize();
+        return $_SESSION[$key] ?? null;
+    }
+
+    public static function reset(string $key, string $value) {
+        self::initialize();
+        $_SESSION[$key] = $value;
+    }
+
+    public static function destroy() {
+        self::initialize();
+        $_SESSION = [];
+        session_destroy();
+    }
 }
