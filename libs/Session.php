@@ -2,7 +2,7 @@
 
 class Session
 {
-    public static function initialize() {
+    public static function init() {
         if (session_status() === PHP_SESSION_NONE) {
             session_start();
         }
