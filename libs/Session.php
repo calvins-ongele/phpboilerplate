@@ -9,22 +9,22 @@ class Session
     }
 
     public static function set(string $key, string $value) {
-        self::initialize();
+        self::init();
         $_SESSION[$key] = $value;
     }
 
     public static function get(string $key) {
-        self::initialize();
+        self::init();
         return $_SESSION[$key] ?? null;
     }
 
     public static function reset(string $key, string $value) {
-        self::initialize();
+        self::init();
         $_SESSION[$key] = $value;
     }
 
     public static function destroy() {
-        self::initialize();
+        self::init();
         $_SESSION = [];
         session_destroy();
     }
